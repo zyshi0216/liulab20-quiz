@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刘组二十周年 · 现场抢答</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#faf6ef;color:#28221e;font:17px system-ui,sans-serif}
+main{max-width:680px;margin:8vh auto;padding:24px} h1{font-size:30px;margin-top:0}
+section{background:white;padding:24px;border:1px solid #ece2d5;border-radius:18px}
+[hidden]{display:none!important} button,a,input{font:inherit}
+input{width:100%;padding:12px;border:1px solid #aa9b8d;border-radius:8px;margin:8px 0}
+button,.link{display:inline-block;border:0;border-radius:8px;padding:12px 16px;background:#7b303d;color:white;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}.row{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.grid div{padding:12px;background:#faf6ef;border-radius:8px;overflow-wrap:anywhere}
+small{display:block;margin-top:12px;overflow-wrap:anywhere} #status{color:#78303d}
+</style>
+<main>
+<h1>刘组二十周年 · 现场抢答</h1>
+<section id="home" hidden><div class="row"><a class="link" href="?view=guest">访客登录</a><a class="link" href="?view=admin">管理员登录</a></div></section>
+<section id="login" hidden>
+ <form id="loginForm"><label id="loginLabel" for="identity"></label>
+ <input id="identity" required maxlength="30"><button>进入</button></form>
+</section>
+<section id="guest" hidden>
+ <p id="guestState"></p>
+ <div id="choices" class="grid"><button>A</button><button>B</button><button>C</button><button>D</button></div>
+ <form id="answerForm"><input id="answer" aria-label="文字答案" placeholder="输入文字答案" maxlength="300" required><button>提交</button></form>
+</section>
+<section id="admin" hidden>
+ <p id="adminState"></p>
+ <div class="row" id="controls"><button data-op="open">开放本题</button><button data-op="close">收题</button><button data-op="next">下一题</button><button data-op="reset">刷新并清空记录</button></div>
+ <div id="first" class="grid"></div>
+ <strong>文字答案（按提交顺序）</strong><ol id="texts"></ol>
+ <small>访客答题链接 <a id="joinLink"></a></small>
+</section>
+<p id="status" role="status"></p>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</html>
